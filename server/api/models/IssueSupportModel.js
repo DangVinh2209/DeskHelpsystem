@@ -12,6 +12,14 @@ const IssueSupportSchema = new Schema(
         Solution:{
             type: String,
             required: 'Solution cannot be blank'
+        },
+        Field:{
+            type: String,
+            required: 'Field cannot be blank'
+        },
+        ImageURL:{
+            type: String,
+            required: 'Image URL cannot be blank'
         }
     },
     {collection: 'support'}//support is name of collection(table) in database
