@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
+
+
 // const VocabSchema = new Schema(
 const UserInfoSchema = new Schema(
     {
@@ -20,7 +22,7 @@ const UserInfoSchema = new Schema(
         Role:{
             type: String,
             required: true
-        },
+        }
     },
     {collection: 'users'}//users is name of collection(table) in database
 );

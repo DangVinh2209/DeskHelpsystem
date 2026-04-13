@@ -87,12 +87,16 @@
 
     methods: {
         // 🎯 Load question by index
-        loadQuestion() {
+        async loadQuestion() {
         this.answered = false;
 
         if (this.currentIndex >= this.shuffledIssues.length) {
             this.finished = true;
             this.currentQuestion = null;
+            await api.addScore({
+                Email: localStorage.getItem('email'),
+                Score: this.score
+            });
             return;
         }
 

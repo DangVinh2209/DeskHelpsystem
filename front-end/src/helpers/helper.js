@@ -55,5 +55,15 @@ export const api = {
   loginUser: handleError(async payload => {
     const res = await axios.post(baseURL + 'login', payload);
     return res.data;
+  }),
+  addScore: handleError(async payload => {
+    const res = await axios.post(baseURL + 'scores', payload);
+    return res.data;
+  }),
+  getScores: handleError(async () => {
+    const res = await axios.get(baseURL + 'scores');
+    return res.data;
   })
+  
+
 };

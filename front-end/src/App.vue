@@ -5,11 +5,12 @@
     <div v-if="$route.path !== '/user' && $route.path !== '/login'" class="navbar">
       <div class="nav-container">
         <router-link to="/issues" class="nav-item">Issues</router-link>
-        <router-link to="/issues/new" class="nav-item">New</router-link>
-        <router-link to="/test" class="nav-item">Test</router-link>
+        <router-link v-if="role == 'admin'" to="/issues/new" class="nav-item">New</router-link>
+        <router-link to="/test-home" class="nav-item">Test</router-link>
         <button class="nav-item logout" @click="showModal = true">Logout</button>
-      </div>
+        <router-link to="/issues" class="nav-item">{{ username }}</router-link>
     </div>
+  </div>
 
     <!-- Modal (Teleported to body) -->
     <teleport to="body">
@@ -56,14 +57,26 @@ export default {
   name: 'app',
   data() {
     return {
-      showModal: false
+      showModal: false,
+      role: localStorage.getItem('role'),
+      username: localStorage.getItem('username') 
     }
   },
   methods: {
     confirmLogout() {
       localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('username');
+      this.role = '';
+      this.username = '';
       this.showModal = false;
       this.$router.push('/login');
+    }
+  },
+  watch: {
+    $route() {
+      this.role = localStorage.getItem('role') || '';
+      this.username = localStorage.getItem('username') || '';
     }
   }
 }

@@ -1,9 +1,22 @@
 <template>
   <div class="issues-page">
     <h1 class="title">Issues</h1>
-
+    <div class="select-wrapper">
+      <select v-model="selectedField" class="apple-select">
+        <option value="">All Fields</option>
+        <option value="IT Support">IT Support</option>
+        <option value="Network">Network</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Account Access">Account Access</option>
+        <option value="Security">Security</option>
+        <option value="Email">Email</option>
+        <option value="Database">Database</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
     <div class="issues-list">
-      <div class="issue-card" v-for="(issue, i) in issues" :key="i">
+      <div class="issue-card" v-for="(issue, i) in filteredIssues" :key="i">
         
         <!-- Left content -->
         <div class="issue-content">
@@ -13,7 +26,7 @@
         </div>
 
         <!-- Right actions -->
-        <div class="issue-actions">
+        <div class="issue-actions" >
           <router-link 
             :to="{name: 'show', params: {id: issue._id}}" 
             class="action-btn"
@@ -21,14 +34,14 @@
             Show
           </router-link>
 
-          <router-link 
+          <router-link v-if="role == 'admin'"
             :to="{name: 'edit', params: {id: issue._id}}" 
             class="action-btn"
           >
             Edit
           </router-link>
 
-          <button 
+          <button v-if="role == 'admin'"
             class="action-btn danger"
             @click="onDestroy(issue._id)"
           >
@@ -48,7 +61,9 @@ export default {
   name: 'issues',
   data() {
     return {
-      issues: []
+      issues: [],
+      role: localStorage.getItem('role'),
+      selectedField:''
     };
   },
   methods:{
@@ -63,7 +78,17 @@ export default {
   },
   async mounted() {
     this.issues = await api.getIssues();
-    //call getWords from helper.js
+    //call getIssues from helper.js
+  },
+  computed: {
+    //in computed, filteredIssues is treated as property ex filteredIssues:[]
+    filteredIssues() {
+      if (!this.selectedField) return this.issues;
+
+      return this.issues.filter(issue =>
+        issue.Field === this.selectedField
+      );
+    }
   }
 };
 </script>
@@ -158,5 +183,55 @@ export default {
   backdrop-filter: blur(10px);
   letter-spacing: 0.3px;
   white-space: nowrap;
+}
+/* WRAPPER for custom arrow */
+.select-wrapper {
+  position: relative;
+  width: 220px;
+  margin-bottom: 20px;
+}
+
+/* SELECT STYLE */
+.apple-select {
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  font-size: 14px;
+  color: #1d1d1f;
+
+  appearance: none; /* remove default arrow */
+  outline: none;
+
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.apple-select:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* FOCUS (very Apple-like glow) */
+.apple-select:focus {
+  border-color: rgba(0, 113, 227, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+/* CUSTOM ARROW */
+.select-wrapper::after {
+  content: "▾";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #6e6e73;
+  pointer-events: none;
 }
 </style>

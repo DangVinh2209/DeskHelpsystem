@@ -19,7 +19,7 @@ const IssueSupportSchema = new Schema(
         },
         ImageURL:{
             type: String,
-            required: 'Image URL cannot be blank'
+            default: ''
         }
     },
     {collection: 'support'}//support is name of collection(table) in database

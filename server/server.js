@@ -8,10 +8,12 @@ const path = require("path");
 // models
 require('./api/models/IssueSupportModel');
 require('./api/models/UserInfoModel');
+require('./api/models/ScoreModel');
 
 // routes
 const routes = require('./api/routes/IssueSupportRoutes');
 const userRoutes = require('./api/routes/UserInfoRoutes');
+const scoreRoute = require('./api/routes/ScoreRoute');
 
 // ================= DB =================
 mongoose.Promise = global.Promise;
@@ -60,6 +62,7 @@ app.post("/upload", upload.single("image"), (req, res) => {
 // ================= ROUTES =================
 routes(app);
 userRoutes(app);
+scoreRoute(app);
 
 // ================= ERROR =================
 app.use((req, res) => {

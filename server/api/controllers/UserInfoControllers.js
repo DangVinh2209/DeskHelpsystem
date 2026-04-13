@@ -25,7 +25,7 @@ exports.create_a_user = async (req, res) => {
 // READ one word
 exports.read_a_user = async (req, res) => {
     try {
-        const user = await User.findById(req.params.userId);//userId because backend routes defined it.
+        const user = await User.find({ Email: req.params.Email });//userId because backend routes defined it.
         res.json(user);
     } catch (err) {
         res.status(500).send(err);

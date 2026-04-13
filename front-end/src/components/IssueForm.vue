@@ -107,7 +107,7 @@ export default {
     },
 
     async onSubmit() {
-      if (this.issue.IssueCode === '' || this.issue.Solution === '') {
+      if (this.issue.IssueCode.trim() === '' || this.issue.Solution.trim() === '') {
         this.errorsPresent = true;
         return;
       }

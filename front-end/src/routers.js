@@ -69,6 +69,7 @@ import Test from './views/Test.vue';
 import Show from './views/Show.vue';
 import RegisterAccount from './views/RegisterAccount.vue';
 import Login from './views/Login.vue';
+import TestHome from './views/Test_home.vue'; // Import Test_home.vue
 
 Vue.use(Router);
 
@@ -118,6 +119,11 @@ const router = new Router({
         path : '/test',
         name : 'test',
         component : Test
+    },
+    {
+        path : '/test-home',
+        name : 'test-home',
+        component : TestHome // Lazy load Test_home.vue
     }
   ]
 });

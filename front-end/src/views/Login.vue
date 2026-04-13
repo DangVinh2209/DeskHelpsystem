@@ -64,7 +64,11 @@ export default {
 
         if (res && res.user) {
           localStorage.setItem("token", res.token);
+          localStorage.setItem("role", res.user.Role);
+          localStorage.setItem("username", res.user.UserName);
+          localStorage.setItem("email", res.user.Email);
           this.$router.push("/issues");
+          this.$forceUpdate();
         } else {
           alert("Login failed");
         }
