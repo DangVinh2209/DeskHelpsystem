@@ -3,7 +3,7 @@
     <h1 class="title">Test Your Knowledge</h1>
 
     <!-- SCORE -->
-    <div class="score">
+    <div class="score" v-if ="currentIndex < shuffledIssues.length">
     Score: {{ score }} | Question {{ currentIndex + 1 }} / {{ shuffledIssues.length }}
     </div>
 
@@ -95,7 +95,7 @@
             this.currentQuestion = null;
             await api.addScore({
                 Email: localStorage.getItem('email'),
-                Score: this.score
+                Score: Math.ceil((this.score / this.shuffledIssues.length) * 100) / 10
             });
             return;
         }
