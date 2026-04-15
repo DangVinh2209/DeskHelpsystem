@@ -12,24 +12,58 @@ exports.list_all_users = async (req, res) => {
 };
 
 // CREATE a word
+// exports.create_a_user = async (req, res) => {
+//     try {
+//         const new_user = new User(req.body);
+//         const savedUser = await new_user.save();
+//         res.json(savedUser);
+//     } catch (err) {
+//         res.status(500).send(err);
+//     }
+// };
+
+
+
+const bcrypt = require('bcrypt');
+
 exports.create_a_user = async (req, res) => {
-    try {
-        const new_user = new User(req.body);
-        const savedUser = await new_user.save();
-        res.json(savedUser);
-    } catch (err) {
-        res.status(500).send(err);
-    }
+  try {
+    const { UserName, Email, Password, Role } = req.body;
+
+    // hash password
+    const hashedPassword = await bcrypt.hash(Password, 10);
+
+    const newUser = new User({
+      UserName,
+      Email,
+      Password: hashedPassword,
+      Role
+    });
+
+    await newUser.save();
+
+    res.status(201).json(newUser);
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 };
+
 
 // READ one word
 exports.read_a_user = async (req, res) => {
-    try {
-        const user = await User.find({ Email: req.params.Email });//userId because backend routes defined it.
-        res.json(user);
-    } catch (err) {
-        res.status(500).send(err);
+  try {
+    const user = await User.findOne({ Email: req.params.Email });
+
+    if (!user) {
+      return res.status(404).send("User not found");
     }
+
+    res.json(user);
+
+  } catch (err) {
+    res.status(500).send(err);
+  }
 };
 
 // UPDATE a word
@@ -74,7 +108,8 @@ exports.login_user = async (req, res) => {
         }
 
         // 🔒 compare password
-        if (user.Password !== Password) {
+        const isMatch = await bcrypt.compare(Password, user.Password);
+        if (!isMatch) {
             return res.status(401).json({ message: "Wrong password" });
         }
 

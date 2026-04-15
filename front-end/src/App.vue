@@ -8,7 +8,7 @@
         <router-link v-if="role == 'admin'" to="/issues/new" class="nav-item">New</router-link>
         <router-link to="/test-home" class="nav-item">Test</router-link>
         <button class="nav-item logout" @click="showModal = true">Logout</button>
-        <router-link to="/issues" class="nav-item">{{ username }}</router-link>
+        <router-link to="/profile" class="nav-item">{{ username }}</router-link>
     </div>
   </div>
 

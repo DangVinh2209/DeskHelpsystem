@@ -6,7 +6,7 @@ module.exports = (app) => {
         .post(UserBuilder.create_a_user);
     
     app
-        .route('/users/:userId')
+        .route('/users/:Email')
         .get(UserBuilder.read_a_user)
         .put(UserBuilder.update_a_user)
         .delete(UserBuilder.delete_a_user);
